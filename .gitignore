@@ -1,0 +1,11 @@
+# Large raw paper archive (kept locally, excluded from Git history)
+materials/essays.zip
+
+# OS and editor temporary files
+.DS_Store
+*.swp
+*.swo
+*.tmp
+*~
+__pycache__/
+*.log
