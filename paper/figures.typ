@@ -99,7 +99,7 @@
     // Path A
     content((0.1, 3.85), anchor: "west", text(size: 6.9pt, weight: "bold", fill: navy)[路径 A：递归工作量限制与后续绕过])
     boxnode(1.45, 3.05, 2.8, 0.92, [DNS Unchained (2018)], [CNAME 深度链 (8.51×)], col: slate)
-    boxnode(5.05, 3.05, 3.3, 0.92, [NXNSAttack (2020)], [不存在 NS 委派 (1620×) \ 引入 MaxFetch 与 No_Fetch], col: navy, bg: rgb("#e6eff8"))
+    boxnode(5.05, 3.05, 3.3, 0.92, [NXNSAttack (2020)], [不存在 NS 委派 (1621×) \ 引入 MaxFetch 与 No_Fetch], col: navy, bg: rgb("#e6eff8"))
     boxnode(9.20, 3.05, 3.3, 0.92, [NRDelegation (2023)], [重启时清除 No_Fetch \ CPU 放大 5600×], col: warn, bg: rgb("#fff5f5"))
     boxnode(13.10, 3.05, 3.1, 0.92, [CacheFlush (2024)], [绕过追踪上限写缓存 \ 1500 条记录冲刷], col: warn, bg: rgb("#fff5f5"))
     boxnode(16.40, 3.05, 2.4, 0.92, [CAMP / DaLens], [多机制组合 \ 最高 4733× MAF], col: warn, bg: rgb("#fff5f5"))
@@ -123,7 +123,7 @@
 
     // Path C
     content((0.1, 0.22), anchor: "west", text(size: 6.9pt, weight: "bold", fill: navy)[路径 C：重传、聚合与选路机制的滥用])
-    boxnode(2.15, -0.58, 4.2, 0.92, [正常重试与缓存韧性 (2018)], [重试将权威流量放大 8.2×–53.5× \ 30% 客户端缓存失效], col: slate)
+    boxnode(2.15, -0.58, 4.2, 0.92, [正常重试与缓存韧性 (2018)], [重试使负载均值 8.2× / 单探针峰值 53.5× \ 30% 客户端缓存失效], col: slate)
     boxnode(7.15, -0.58, 4.3, 0.92, [TsuNAME & TsuKing (2021–23)], [循环委派与忽略 RD=0 \ 跨解析器放大 3702×], col: warn, bg: rgb("#fff5f5"))
     boxnode(12.05, -0.58, 4.1, 0.92, [Disablance & TuDoor (2023–24)], [静默拉高 SRTT / 畸形包中断 \ BIND 单包导流 5730 查询], col: warn, bg: rgb("#fff5f5"))
     boxnode(16.00, -0.58, 3.0, 0.92, [DNSBomb (2024)], [超时聚合与快返回 \ 脉冲放大 20000×], col: warn, bg: rgb("#fff5f5"))
