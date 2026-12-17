@@ -115,7 +115,7 @@
     boxnode(2.00, 1.22, 3.9, 0.95, [DNSSEC 生态测量 (2014)], [RFC 4035 容错原则 \ 大响应 · 穷举验签 · CD=1], col: slate)
     boxnode(6.85, 1.22, 4.1, 0.95, [KeyTrap & NSEC3 (2024)], [碰撞密钥与高迭代哈希 \ 单核阻塞 16h (约 200 万×)], col: warn, bg: rgb("#fff5f5"))
     boxnode(11.95, 1.22, 4.1, 0.95, [RUC 排障缓存复用 (2025)], [滥用 CD=1 未验证缓存 \ 持续 SERVFAIL 超 24h], col: warn, bg: rgb("#fff5f5"))
-    boxnode(15.95, 1.22, 3.1, 0.95, [rProfiler / FormalDNS], [形式化工作量建模 \ 统一单查询上限], col: accent, bg: rgb("#eef5fb"))
+    boxnode(15.95, 1.22, 3.1, 0.95, [rProfiler / FormalDNS], [形式化语义与工作量建模 \ 预算与缓存协同约束], col: accent, bg: rgb("#eef5fb"))
 
     line((3.95, 1.22), (4.80, 1.22), mark: (end: ">", scale: 0.6), stroke: 0.9pt + warn)
     line((8.90, 1.22), (9.90, 1.22), mark: (end: ">", scale: 0.6), stroke: 0.8pt + warn)
