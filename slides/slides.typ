@@ -474,7 +474,7 @@
       - `DNSBomb` 消耗第三方带宽，`CAMP` 增加递归查询。`AnomalyFilter` 防的是直接发往权威服务器的洪泛
       - 包、字节和消息的放大倍数（PAF、BAF、MAF）含义不同，也不能用来推算 CPU 开销或误杀率
       - 部分运营商流量、IXP 遥测数据和漏洞验证脚本无法公开，实验难以复现
-      - `DNSBomb` 实验将每个地址的待决请求上限设为 100 条。脉冲带宽放大倍数在 Unbound 上下降 *79.3%*，在 BIND 9 上反而上升
+      - `DNSBomb` 实验将每个地址的待决请求上限设为 100 条。脉冲带宽放大倍数（BAF）在 Unbound 上下降 *79.3%*，在 BIND 9 上反而升至 *200%*
     ],
     line(start: (0pt, 0pt), end: (0pt, 10.2cm), stroke: 0.6pt + bordergray),
     [
@@ -515,7 +515,7 @@
       #text(size: 0.88em, fill: textgray)[单机借助恶意权威或配置缺陷触发高开销，如 `NXNS`、`NRDelegation`、`CAMP` 和 `KeyTrap`]
       #v(8pt)
       #tag("② 低速脉冲", col: accent) *5 条 / 2 篇* \
-      #text(size: 0.88em, fill: textgray)[`DNSBomb` 的脉冲带宽放大超过 20,000×。`Recurrent Pulsing` 的峰值达平均发送速率的 14 倍]
+      #text(size: 0.88em, fill: textgray)[`DNSBomb` 的脉冲带宽放大超过 20,000×。`Recurrent Pulsing` 的峰值达攻击者平均发送速率的 14 倍]
       #v(8pt)
       #tag("③ 中等输入放大与缓存冲刷", col: navy) *14 条 / 11 篇* \
       #text(size: 0.88em, fill: textgray)[包括反射放大（`Amp. Hell`、`ANYway`、`Forward to Hell`）、`CacheFlush` 和 `NSEC3-Encloser`]
@@ -611,10 +611,10 @@
         font-size: 11.2pt,
         cell-inset: (x: 5pt, y: 6pt),
         [*文献*], [*扫描结果与离线估算*],
-        [`Matter of Degree`], [按风险排序，移除前 *25%* 的开放解析器，预计累计放大潜力下降 *82%*],
-        [`ANYway`], [禁用 `ANY` 后，已知攻击域平均应答字节数降 *57%*，原前 100 名降 *69%*。换记录类型重排后，新前 100 名仅降 *6%*],
+        [`Matter of Degree`], [按放大能力排序，移除前 *25%* 的开放解析器，预计累计放大潜力下降 *82%*],
+        [`ANYway`], [禁用 `ANY` 后，已知攻击域平均应答字节数降 *57%*，全网原 `ANY` 前 100 名降 *69%*。按次优记录类型重排全网后，新前 100 名仅降 *6%*],
         [`DaLens`], [2025 年扫描中，90% 的实测解析器组合 MAF $<100times$，最高接近 $1000times$。近 *50%* 仍获取 $>10$ 条 NS],
-        [`Forward to Hell`], [透明转发器保留伪造的源 IP。只能通过它访问的解析器中，约 *33%* 缺少有效限速],
+        [`Forward to Hell`], [透明转发器保留伪造的源 IP。仅经其可达的屏蔽解析器中，约 *33%* 缺少有效限速；Anycast 限速仅本地生效],
       )
     ],
     [
@@ -652,7 +652,7 @@
     column-gutter: 14pt,
     [#text(size: 0.88em)[*① 重启时限制失效*　BIND 9 重启委派时清除 `No_Fetch`，同一查询会反复扫描 NS 列表。]],
     [#text(size: 0.88em)[*② 开销转到其他环节*　`CacheFlush` 挤占正缓存。`KeyTrap` 早期补丁只限失败验签次数，`HashTrap` 仍能绕过。]],
-    [#text(size: 0.88em)[*③ 改用其他记录*　禁用 `ANY` 后重排，新前 100 名的平均应答字节数仅降 6%。]],
+    [#text(size: 0.88em)[*③ 改用其他记录*　禁用 `ANY` 后按次优记录重排全网，新前 100 名的平均应答字节数仅降 6%。]],
   )
 ]
 
@@ -677,8 +677,8 @@
       #subhead("我们的建议", col: ok)
       1. *一次查询共用一份预算* \
          #text(size: 0.88em, fill: textgray)[委派重启或别名重写时保留累计开销。单独缓存 `CD=1` 的未验证记录（TTL $<= 300$ s，参考 RFC 9520）。建议修订 RFC 4035，明确验签上限，NSEC3 按 RFC 9276 采用零迭代、空盐值。]
-      2. *优先处理高风险开放解析器* \
-         #text(size: 0.88em, fill: textgray)[从风险最高的 25% 入手。结合小时级白名单和微秒级请求响应匹配。跨 AS 部署 Anycast，核查末跳路由，避免 DNS 和 Web 共用单播 IP。]
+      2. *优先处理高放大开放解析器* \
+         #text(size: 0.88em, fill: textgray)[从放大能力最高的 25% 入手。结合小时级白名单和微秒级请求响应匹配。跨 AS 部署 Anycast，核查末跳路由，避免 DNS 和 Web 共用单播 IP。]
       3. *用同一批流量测试多款解析器* \
          #text(size: 0.88em, fill: textgray)[在容器中回放正常流量，记录吞吐量、P99 时延、兼容失败率、误杀率和防御开销。连同攻击期间的结果一起报告，公开测试脚本。]
     ],
